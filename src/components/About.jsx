@@ -3,7 +3,7 @@ const impact = [
   ['Flow engine', 'Proposed and co-implemented a centralized Node.js/TypeScript flow engine for inbound/outbound messaging using strategy-based processing, increasing message-processing throughput by ~2x and reducing duplicate handler logic by ~40%.'],
   ['Financial correctness', 'Built a double-entry wallet ledger with idempotent refund processing and reconciliation; automated ~97-98% of refund resolutions and reduced manual refund effort by ~60%, preventing duplicate financial operations during retries.'],
   ['Tenant security', 'Closed a cross-tenant authorization vulnerability with tenant-scoped JWT context and credentials; penetration testing reported zero unauthorized cross-tenant access in the tested paths.'],
-  ['Delivery & operations', 'Co-built CI/CD pipelines and automated API testing with GitHub Actions alongside structured logging and monitoring, decreasing deployment time by ~30% and incident response time by ~45%.'],
+  ['Delivery & operations', 'Co-built CI/CD pipelines and automated API testing with GitHub Actions alongside structured logging and monitoring, cutting deployment time by ~30% and speeding up root-cause debugging.'],
 ]
 
 export default function About() {
