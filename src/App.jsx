@@ -1,4 +1,4 @@
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/react"
 import { Routes, Route } from 'react-router'
 import './App.css'
 import Navbar from './components/Navbar'
@@ -29,6 +29,7 @@ function App() {
         {/* Blog route */}
         <Route path="/koushal/blogs" element={<BlogPage />} />
       </Routes>
+      <Analytics />
     </div>
   )
 }
