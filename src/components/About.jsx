@@ -1,9 +1,9 @@
 const impact = [
-  ['Messaging reliability', 'Migrated WhatsApp messaging from Baileys to Meta Cloud API; delivery success improved from ~93% to 99.5%, with 50–150 ms latency and throughput scaling from ~200 to ~800 msg/s.'],
-  ['Flow engine', 'Built a centralized Node.js / TypeScript engine for inbound and outbound messaging, improving throughput by ~4× and reducing duplicate processing logic by ~60%.'],
-  ['Financial correctness', 'Built a double-entry wallet ledger with idempotent refunds and reconciliation; refund accuracy reached ~99.9% and manual effort fell by ~80%.'],
-  ['Tenant security', 'Closed a cross-tenant authorization vulnerability with tenant-scoped JWT context and credentials; penetration testing reported zero unauthorized cross-tenant access.'],
-  ['Delivery & operations', 'Introduced CI/CD, API testing, and observability with GitHub Actions, reducing deployment time by ~50% and incident response time by ~70%.'],
+  ['Messaging reliability', 'Migrated WhatsApp messaging from Baileys to Meta WhatsApp Cloud API; delivery success improved from ~93% to ~97–98%, with latency around 80–180 ms and throughput scaling from ~200 to ~600 msg/s.'],
+  ['Flow engine', 'Built a centralized Node.js / TypeScript engine for inbound and outbound messaging, improving throughput by ~3× and reducing duplicate processing logic by ~40%.'],
+  ['Financial correctness', 'Built a double-entry wallet ledger with idempotent refunds and reconciliation; refund accuracy reached ~98% and manual effort fell by ~60%.'],
+  ['Tenant security', 'Closed a cross-tenant authorization vulnerability with tenant-scoped JWT context and credentials; penetration testing reported zero unauthorized cross-tenant access in the tested paths.'],
+  ['Delivery & operations', 'Introduced CI/CD, API testing, and observability with GitHub Actions, reducing deployment time by ~35% and incident response time by ~45%.'],
 ]
 
 export default function About() {
@@ -31,7 +31,7 @@ export default function About() {
         <div className="section-heading"><p className="eyebrow">03 / Technical range</p><h2>Tools for building<br />useful systems.</h2></div>
         <div className="skill-groups">
           <div><h3>Languages &amp; product</h3><p>JavaScript, TypeScript, Java, React, Redux, Tailwind CSS</p></div>
-          <div><h3>Backend &amp; data</h3><p>Node.js, Express, REST APIs, MongoDB, PostgreSQL, Redis, transactions, aggregation, optimization</p></div>
+          <div><h3>Backend &amp; data</h3><p>Node.js, Express, REST APIs, Supabase, PostgreSQL, MongoDB, Redis, transactions, aggregation, optimization</p></div>
           <div><h3>AI &amp; workflows</h3><p>LangChain, LangGraph, LangSmith, RAG, MCP, webhooks</p></div>
           <div><h3>Cloud &amp; delivery</h3><p>AWS, Docker, GitHub Actions, CI/CD, JWT, Razorpay</p></div>
         </div>

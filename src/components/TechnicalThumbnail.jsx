@@ -37,7 +37,7 @@ export default function TechnicalThumbnail({ article }) {
           <text x="62" y="76" textAnchor="middle" fill="#344039" fontSize="17" fontFamily="system-ui" fontWeight="600">~200</text><text x="62" y="92" textAnchor="middle" fill="#7e8881" fontSize="8" fontFamily="system-ui">messages / sec</text>
           <line x1="104" y1="80" x2="216" y2="80" stroke="#64746c" strokeWidth="1.5" markerEnd={`url(#${markerId})`} />
           <text x="160" y="65" textAnchor="middle" fill="#657168" fontSize="7.5" fontFamily="system-ui">FLOW ENGINE + SCALING</text>
-          <text x="258" y="76" textAnchor="middle" fill="#315842" fontSize="17" fontFamily="system-ui" fontWeight="600">~800</text><text x="258" y="92" textAnchor="middle" fill="#7e8881" fontSize="8" fontFamily="system-ui">messages / sec</text>
+          <text x="258" y="76" textAnchor="middle" fill="#315842" fontSize="17" fontFamily="system-ui" fontWeight="600">~600</text><text x="258" y="92" textAnchor="middle" fill="#7e8881" fontSize="8" fontFamily="system-ui">messages / sec</text>
         </g>}
 
         {!['ec2-constraints', 'tenant-security', 'message-throughput'].includes(article.id) && <Flow labels={labels} articleId={article.id} />}
