@@ -1,21 +1,31 @@
-import { Home, Laugh, NotebookText, Target } from 'lucide-react'
-import React from 'react'
-import {NavLink, Link, Navigate, useNavigate} from 'react-router'
-import { easeIn, motion } from 'framer-motion';
-import '../App.css'
-import {} from "react-dom"
-function Navbar() {
-    const navigate = useNavigate();
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router'
+import { Menu, X } from 'lucide-react'
+
+const sections = [['About', '#about'], ['Experience', '#experience'], ['Projects', '#work'], ['Writing', '/koushal/blogs']]
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+  const location = useLocation()
+  const onHome = location.pathname === '/'
+
+  useEffect(() => {
+    if (!open) return undefined
+    const handleKeyDown = (event) => { if (event.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [open])
+
   return (
-    <motion.nav initial={{y:100, opacity:0}} animate={{y:0,opacity:1}} transition={{duration:1,delay:1,ease:easeIn}}  className='fixed bottom-5 md:bottom-10 md:left-1/2 md:-translate-x-30 left-1/4 rounded-full px-8 py-2 md:px-10 md:py-2 w-[200px] hover:w-[250px] transition-all ease-in-out duration-150 border-2 border-cyan-900 z-50   '>
-      <ul className='flex gap-4 justify-center'>
-       <li className='tooltip tooltip-accent ' data-tip="Home"> <a href="#home" onClick={()=>navigate("/")}><Home className='text-gray-400 hover:text-white'/></a></li> 
-       <li className='tooltip tooltip-accent ' data-tip="Blogs"> <NavLink to='/koushal/blogs'> <NotebookText className='text-gray-400 hover:text-white'  /> </NavLink></li>
-       <li className='tooltip tooltip-accent ' data-tip="About Me!!"> <a href="/#about"><Laugh className='text-gray-400 hover:text-white'  /></a> </li>
-      <li className='tooltip tooltip-accent ' data-tip="Work"> <a href="/#work"><Target   className=' text-gray-400 hover:text-white' /></a></li>
-     </ul>
-    </motion.nav>
+    <header className="site-header">
+      <nav className="nav-inner" aria-label="Main navigation">
+        <a className="brand" href={onHome ? '#home' : '/'} aria-label="Koushal Yadav, home">KY<span>.</span></a>
+        <button className="menu-toggle" type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+        <div className={`nav-links ${open ? 'is-open' : ''}`}>
+          {sections.map(([name, href]) => href.startsWith('/') ? <Link key={name} to={href} onClick={() => setOpen(false)}>{name}</Link> : <a key={name} href={onHome ? href : `/${href}`} onClick={() => setOpen(false)}>{name}</a>)}
+          <a className="nav-resume" href="/Koushal%20Yadav%20Resume.pdf" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Resume <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
   )
 }
-
-export default Navbar

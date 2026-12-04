@@ -1,144 +1,45 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, FolderOpen } from 'lucide-react';
-import AlumniSoftware from '../assets/AlumniSofttware.png'
-import ClassConnect from '../assets/ClassConnect.png'
-const Work = () => {
-  const containerVariants = {
-    hidden: { opacity: 0,y:100 },
-    visible: {
-        y:0,
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-        staggerChildren: 0.2
-      }
-    },
-     viewport: {once:true}
-  };
-  const itemVariants = {
-    hidden: { opacity: 0, y: 100 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.4 }
-    },
-     viewport: {once:true}
-  };
+﻿import { ArrowUpRight } from 'lucide-react'
 
+const projects = [
+  {
+    number: '01', name: 'AiNode', kind: 'AI automation  /  Agentic workflows',
+    description: 'A platform for building AI agents and automated workflows that can reason across steps and use external tools.',
+    stack: 'LangChain  /  LangGraph  /  MCP  /  Node.js  /  React  /  AWS  /  Docker',
+    image: '/Ainode.png', link: 'https://982600.xyz/',
+    details: [
+      ['Architecture', 'LangGraph supports stateful, multi-step orchestration. MCP connects agents to services such as Gmail, Google Calendar, and Instagram through tool integrations.'],
+      ['Infrastructure', 'Deployed on AWS EC2 using Docker and Nginx, with container networking, security groups, CORS, environment configuration, and a production Vite build.'],
+      ['Engineering challenge', 'Traced an MCP authentication failure through StdioClientTransport, the spawned child process, and environment inheritance. Correcting secret propagation restored authenticated tool execution.'],
+    ],
+  },
+  {
+    number: '02', name: 'Skillio', kind: 'AI-powered learning & analytics  /  Multi-tenant SaaS',
+    description: 'A learning platform where independent institutions manage courses, students, content, and access on shared infrastructure.',
+    stack: 'React  /  Node.js  /  MongoDB  /  Redis  /  BullMQ  /  Razorpay',
+    image: '/LMS.png', link: 'https://skillio-1-bb42.onrender.com/',
+    details: [
+      ['Tenant isolation', 'Institution-scoped authorization and role-based operations separate educator and student access across shared application infrastructure.'],
+      ['Async processing & payments', 'Redis and BullMQ workers with scheduled jobs handle asynchronous work. Razorpay integration uses server-side verification and idempotent payment handling to support enrollment synchronization.'],
+      ['Learning workflows', 'Backend APIs support course enrollment, lecture delivery, progress tracking, and institution-scoped resources across educator and student workflows.'],
+    ],
+  },
+]
+
+export default function Work() {
   return (
-    <div id='work' className="min-h-screen w-[90%] md:w-[70%] md:flex mx-auto justify-center text-gray-300 ">
-      {/* Header */}
-      
-
-      {/* Main Content */}
-      <motion.div  className="px-4 sm:px-8 py-12" viewport={{once:true}} >
-        <div>
-        <motion.div variants={itemVariants} viewport={{once: true}}  initial="hidden"
-        whileInView="visible" className="flex md:flex-row items-start md:items-center justify-between  py-6 gap-8 mb-10">
-        <div className="flex items-center gap-2 text-emerald-400 border-2 border-emerald-400 px-4 py-2 rounded-full">
-          <FolderOpen size={20} />
-          <span className="font-medium">Projects</span>
-        </div>
-
-        <motion.button
-          className="btn btn-outline btn-sm text-white hover:bg-gray-300 hover:text-black border-2 border-emerald-400 px-4 py-5 rounded-full flex items-center gap-2"
-         
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-         <a href="https://github.com/dev-koushal" target='_blank'> View all projects</a>
-          <ArrowRight size={16} />
-        </motion.button>
-      </motion.div>
-      </div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{once: true}}
-        >
-          <h1 className="text-4xl sm:text-4xl md:text-5xl font-semibold leading-tight tracking-wider  mb-8 max-w-full md:max-w-2xl">
-            Milestones in the<br />
-            learning journey
-          </h1>
-
-          <div className="text-gray-400 text-base sm:text-lg leading-relaxed max-w-full md:max-w-3xl mb-16">
-            <p>Each project marks a step forward, showcasing my growth and journey as a developer.</p>
-            <p>Explore how I've tackled challenges and built solutions along the way.</p>
+    <section id="work" className="content-section section-shell projects-section">
+      <div className="section-heading"><p className="eyebrow">04 / Selected projects</p><h2>Systems built to<br />solve real problems.</h2><p className="section-note">A closer look at the architecture, constraints, and engineering behind the work.</p></div>
+      <div className="project-list-heading"><h3>Recent projects</h3><a href="https://github.com/dev-koushal" target="_blank" rel="noreferrer">Explore more on GitHub <ArrowUpRight size={15} /></a></div>
+      <div className="project-list">
+        {projects.map((project) => <article className="project" key={project.name}>
+          <div className="project-topline"><span>{project.number} / CASE STUDY</span><span>{project.kind}</span></div>
+          <div className="project-main">
+            <div className={`project-visual ${project.image ? '' : 'project-wordmark'}`}>{project.image ? <img src={project.image} alt={`${project.name} project preview`} loading="lazy" /> : <><span className="project-mark">A<span>i</span></span><span className="project-mark-caption">Agent workflows / Tool integrations</span></>}</div>
+            <div className="project-copy"><h3>{project.name}</h3><p>{project.description}</p><p className="project-stack">{project.stack}</p>{project.link && <a className="text-link project-link" href={project.link} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={15} /></a>}</div>
           </div>
-        </motion.div>
-
-        {/* Project Cards */}
-        <div className="flex flex-col md:flex-row gap-8 max-w-full md:max-w-6xl mb-12">
-          {/* Project 1 - Mobile App */}
-          <motion.div
-            className="flex-1"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{once:true}}
-          >
-            <div  className="rounded-3xl p-4 sm:p-8 mb-6 h-40 sm:h-60  flex items-center justify-center overflow-hidden relative">
-              <img className='rounded-2xl' src="/Vettor.png" alt="" />
-              <div className="transform scale-75 sm:scale-100">
-
-              </div>
-            </div>
-            <div className="text-gray-400 text-sm mb-2">2026</div>
-<h2 className="text-xl sm:text-2xl font-semibold mb-4 leading-tight">
-  Vettor AI : AI-powered mock interview platform with real-time feedback.
-</h2>
-<p className="text-gray-400 mb-6 leading-relaxed text-sm sm:text-base">
-  Built a full-stack system enabling real-time video/audio interviews with AI-generated evaluation reports and integrated payment system.
-</p>
-
-            <motion.button
-              className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors"
-              whileHover={{ x: 5 }}
-
-            >
-             <a href="https://vettorai-1.onrender.com" target='_blank'> Try Out</a>
-              <ArrowRight size={16} />
-            </motion.button>
-          </motion.div>
-
-          {/* Project 2 - Desktop App */}
-          <motion.div
-            className="flex-1"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{once:true}}
-          >
-            <div  className="rounded-3xl p-4 sm:p-8 mb-6 h-40 sm:h-60  flex items-center justify-center overflow-hidden relative">
-              <img className='rounded-2xl' src="/LMS.png" alt="" />
-              <div className="transform scale-75 sm:scale-100">
-
-              </div>
-            </div>
-
-            <div className="text-gray-400 text-sm mb-2">2025</div>
-<h2 className="text-xl sm:text-2xl font-semibold mb-4 leading-tight">
-  Skillio : Scalable learning management system for structured course delivery.
-</h2>
-<p className="text-gray-400 mb-6 leading-relaxed text-sm sm:text-base">
-  Developed a full-stack LMS supporting course management, user authentication, and content delivery with focus on performance and usability.
-</p>
-
-            <motion.button
-              className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors"
-              whileHover={{ x: 5 }}
-            >
-               <a href="https://skillio-1-bb42.onrender.com/" target='_black'>Try Out</a>
-              <ArrowRight size={16} />
-            </motion.button>
-          </motion.div>
-        </div>
-     <hr />
-      </motion.div>
-    </div>
-  );
-};
-
-export default Work;
+          <div className="project-details">{project.details.map(([title, text]) => <div key={title}><h4>{title}</h4><p>{text}</p></div>)}</div>
+        </article>)}
+      </div>
+    </section>
+  )
+}

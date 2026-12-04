@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Routes, Route } from 'react-router'
 import './App.css'
 import Navbar from './components/Navbar'
@@ -10,10 +9,9 @@ import Blog from './components/Blog'
 import BlogPage from './Pages/BlogPage'
 
 function App() {
-
   return (
-    <>
-       <Navbar />
+    <div className="app-shell">
+      <Navbar />
       <Routes>
         {/* Home route */}
         <Route 
@@ -21,10 +19,7 @@ function App() {
           element={
             <>
             
-              <Hero />
-              <About />
-              <Work />
-              <Blog />
+              <main><Hero /><About /><Work /><Blog /></main>
               <Footer />
             </>
           } 
@@ -33,7 +28,7 @@ function App() {
         {/* Blog route */}
         <Route path="/koushal/blogs" element={<BlogPage />} />
       </Routes>
-    </>
+    </div>
   )
 }
 
