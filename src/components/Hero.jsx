@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, Github, Linkedin } from 'lucide-react'
 const links = {
   github: 'https://github.com/dev-koushal',
   linkedin: 'https://www.linkedin.com/in/koushal-yadav/',
-  resume: '/Koushal%20Yadav%20Resume.pdf',
+  resume: 'https://drive.google.com/file/d/1ltevRisarVw6gSXrjULTpO2y6rqDghR_/view',
 }
 
 export default function Hero() {

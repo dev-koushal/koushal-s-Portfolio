@@ -23,7 +23,7 @@ export default function Navbar() {
         <button className="menu-toggle" type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         <div className={`nav-links ${open ? 'is-open' : ''}`}>
           {sections.map(([name, href]) => href.startsWith('/') ? <Link key={name} to={href} onClick={() => setOpen(false)}>{name}</Link> : <a key={name} href={onHome ? href : `/${href}`} onClick={() => setOpen(false)}>{name}</a>)}
-          <a className="nav-resume" href="/Koushal%20Yadav%20Resume.pdf" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Resume <span aria-hidden="true">↗</span></a>
+          <a className="nav-resume" href="https://drive.google.com/file/d/1ltevRisarVw6gSXrjULTpO2y6rqDghR_/view" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Resume <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
     </header>
