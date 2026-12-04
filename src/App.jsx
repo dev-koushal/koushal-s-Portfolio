@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next"
 import { Routes, Route } from 'react-router'
 import './App.css'
 import Navbar from './components/Navbar'
