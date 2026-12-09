@@ -1,8 +1,8 @@
 const impact = [
-  ['Messaging reliability', 'Migrated WhatsApp messaging from Baileys to Meta WhatsApp Cloud API; delivery success improved from ~93% to ~97–98%, with latency around 80–180 ms and throughput scaling from ~200 to ~600 msg/s.'],
-  ['Flow engine', 'Proposed and co-implemented a centralized Node.js/TypeScript flow engine for inbound/outbound messaging using strategy-based processing, increasing message-processing throughput by ~2x and reducing duplicate handler logic by ~40%.'],
-  ['Financial correctness', ' Built a message-level wallet transaction and refund system with idempotent failed-message processing, reducing manual refund effort by ~60% and preventing duplicate wallet credits during retries.'],
-  ['Tenant security', 'Closed a cross-tenant authorization vulnerability with tenant-scoped JWT context and credentials; penetration testing reported zero unauthorized cross-tenant access in the tested paths.'],
+  ['Messaging reliability', 'Migrated WhatsApp messaging from unofficial Baileys WebSockets to the official Meta WhatsApp Cloud API, eliminating session-disconnect drops and moving outbound dispatch and delivery tracking to stateless HTTP requests and asynchronous webhooks.'],
+  ['Flow engine', 'Proposed and co-implemented a centralized Node.js/TypeScript flow engine for inbound and outbound messaging with strategy-based processing, reducing duplicate processing logic.'],
+  ['Financial correctness', 'Built a message-level wallet transaction and refund system with idempotent failed-message processing, reducing manual refund effort and preventing duplicate wallet credits during retries.'],
+  ['Tenant security', 'Closed a cross-tenant authorization vulnerability by introducing tenant-scoped JWT context and isolated credentials, enforcing strict tenant boundaries across protected API routes.'],
 ]
 
 export default function About() {
